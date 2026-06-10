@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shiyas — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #FFFFFF;
+      --navy2:  #F0F5FF;
+      --teal:   #1A5CFF;
+      --teal2:  #1449D6;
+      --sand:   #1A3A7A;
+      --sand2:  #122b5e;
+      --slate:  #5A6E8A;
+      --white:  #0D1B3E;
+      --card:   #EEF3FF;
+      --border: rgba(26,92,255,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 20px rgba(26,92,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3rem;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--teal); }
+
+    .nav-links {
+      display: flex;
+      gap: 0.25rem;
+      list-style: none;
+    }
+
+    .nav-links button {
+      background: none;
+      border: none;
+      color: var(--slate);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: color 0.2s, background 0.2s;
+      position: relative;
+    }
+
+    .nav-links button:hover { color: var(--white); background: rgba(26,92,255,0.07); }
+    .nav-links button.active {
+      color: var(--teal);
+    }
+    .nav-links button.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 50%; transform: translateX(-50%);
+      width: 24px; height: 2px;
+      background: var(--teal);
+      border-radius: 2px;
+    }
+
+    /* ── PAGES ── */
+    .page { display: none; padding-top: 64px; min-height: 100vh; }
+    .page.active { display: block; }
+
+    /* ── HERO (About) ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 64px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 3rem 5rem 4rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 32px; height: 2px;
+      background: var(--teal);
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.3rem, 2vw, 1.8rem);
+      color: var(--sand);
+      margin-bottom: 2rem;
+      line-height: 1.3;
+    }
+
+    .hero-bio {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--slate);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-bio strong { color: var(--white); font-weight: 600; }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 1rem;
+      border: 1px solid rgba(26,92,255,0.18);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--sand);
+      background: rgba(26,92,255,0.06);
+      letter-spacing: 0.02em;
+    }
+    .pill .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      padding: 0.75rem 1.75rem;
+      background: var(--teal);
+      color: var(--navy);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--teal2); transform: translateY(-1px); }
+
+    .btn-ghost {
+      padding: 0.75rem 1.75rem;
+      background: transparent;
+      color: var(--teal);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border: 1.5px solid var(--teal);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover { background: rgba(26,92,255,0.06); color: var(--teal2); }
+
+    /* Hero visual — right side */
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #EEF3FF 0%, #dce9ff 100%);
+    }
+
+    .hero-canvas-wrap {
+      position: absolute;
+      inset: 0;
+    }
+    canvas#heroCanvas { width: 100%; height: 100%; }
+
+    .avatar-ring {
+      position: relative;
+      z-index: 3;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 3px solid var(--teal);
+      box-shadow: 0 0 60px rgba(26,92,255,0.15);
+      overflow: hidden;
+      background: #EEF3FF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-initials {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 900;
+      color: var(--teal);
+      opacity: 0.9;
+    }
+
+    /* Stats bar */
+    .stats-bar {
+      background: var(--navy2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 4rem;
+      display: flex;
+      gap: 0;
+    }
+
+    .stat-item {
+      flex: 1;
+      text-align: center;
+      padding: 0 1.5rem;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--teal);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-top: 0.35rem;
+    }
+
+    /* Skills section */
+    .section {
+      padding: 5rem 4rem;
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-sub {
+      font-size: 0.95rem;
+      color: var(--slate);
+      margin-bottom: 3rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .skill-card:hover { border-color: rgba(26,92,255,0.35); transform: translateY(-2px); }
+
+    .skill-icon { font-size: 1.5rem; margin-bottom: 0.6rem; }
+    .skill-name { font-weight: 600; font-size: 0.95rem; color: var(--white); margin-bottom: 0.3rem; }
+    .skill-level {
+      height: 3px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 0.7rem;
+    }
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), #4d87ff);
+      border-radius: 10px;
+    }
+
+    /* ── PORTFOLIO PAGE ── */
+    .page-hero {
+      padding: 5rem 4rem 3rem;
+      background: linear-gradient(180deg, var(--navy2) 0%, var(--navy) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .page-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 32px; height: 2px;
+      background: var(--teal);
+    }
+
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+
+    .page-desc {
+      font-size: 1rem;
+      color: var(--slate);
+      max-width: 600px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.4rem 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      color: var(--slate);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: rgba(0,198,178,0.12);
+      border-color: rgba(0,198,178,0.4);
+      color: var(--teal);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+      padding: 3rem 4rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px) rotate(0.4deg);
+      box-shadow: 0 20px 50px rgba(26,92,255,0.12);
+      border-color: rgba(26,92,255,0.3);
+    }
+
+    .project-thumb {
+      height: 180px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .project-thumb-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+    }
+
+    .project-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      opacity: 0.15;
+    }
+
+    .project-body { padding: 1.5rem; }
+
+    .project-tags {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 100px;
+      background: rgba(26,92,255,0.1);
+      color: var(--teal);
+      border: 1px solid rgba(26,92,255,0.2);
+    }
+
+    .tag.travel { background: rgba(26,58,122,0.08); color: var(--sand2); border-color: rgba(26,58,122,0.2); }
+    .tag.fitness { background: rgba(200,40,40,0.08); color: #c02020; border-color: rgba(200,40,40,0.2); }
+
+    .project-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .project-desc {
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: var(--slate);
+      margin-bottom: 1.25rem;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .project-link {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--teal);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      padding: 0;
+      transition: gap 0.2s;
+    }
+    .project-link:hover { gap: 0.7rem; }
+
+    .project-year {
+      font-size: 0.78rem;
+      color: var(--slate);
+    }
+
+    /* ── HOBBIES PAGE ── */
+    .hobbies-hero {
+      padding: 5rem 4rem 3rem;
+      background: linear-gradient(180deg, var(--navy2) 0%, var(--navy) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hobbies-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .hobby-panel {
+      position: relative;
+      min-height: 480px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .hobby-panel:hover .hobby-bg { transform: scale(1.04); }
+    .hobby-panel:hover .hobby-btn { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    .hobby-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.5s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+      filter: blur(0px);
+    }
+
+    .hobby-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13,27,42,0.95) 30%, rgba(13,27,42,0.3) 100%);
+      z-index: 1;
+    }
+
+    .hobby-content { position: relative; z-index: 2; }
+
+    .hobby-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.5rem;
+    }
+
+    .hobby-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+      line-height: 1.1;
+    }
+
+    .hobby-desc {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: rgba(248,249,250,0.7);
+      margin-bottom: 1.25rem;
+    }
+
+    .hobby-btn {
+      display: inline-block;
+      padding: 0.55rem 1.25rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.04em;
+      transition: all 0.25s;
+    }
+
+    /* Ironman section */
+    .ironman-section {
+      padding: 4rem;
+      background: var(--navy2);
+      border-top: 1px solid var(--border);
+    }
+
+    .ironman-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .ironman-icon {
+      font-size: 3rem;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .ironman-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+
+    .ironman-sub {
+      font-size: 0.9rem;
+      color: var(--slate);
+    }
+
+    .tri-bars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .tri-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .tri-discipline {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .tri-icon { font-size: 1.5rem; }
+
+    .tri-name {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--white);
+    }
+
+    .tri-distance {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--teal);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+
+    .tri-note {
+      font-size: 0.8rem;
+      color: var(--slate);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy2);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-link {
+      font-size: 0.85rem;
+      color: var(--slate);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-link:hover { color: var(--teal); }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--slate);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 1.5rem; }
+      .nav-links button { padding: 0.4rem 0.75rem; font-size: 0.78rem; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 3rem 1.5rem; }
+      .stats-bar { padding: 2rem 1.5rem; }
+      .section { padding: 3rem 1.5rem; }
+      .page-hero, .hobbies-hero, .ironman-section { padding: 3rem 1.5rem; }
+      .portfolio-grid { grid-template-columns: 1fr; padding: 2rem 1.5rem; }
+      .hobbies-grid { grid-template-columns: 1fr; }
+      .hobby-panel { min-height: 340px; }
+      .tri-bars { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+
+    /* Page transitions */
+    .page { animation: fadeIn 0.35s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">S<span>.</span></div>
+  <ul class="nav-links">
+    <li><button onclick="showPage('about')" id="nav-about" class="active">About Me</button></li>
+    <li><button onclick="showPage('portfolio')" id="nav-portfolio">My Portfolio</button></li>
+    <li><button onclick="showPage('hobbies')" id="nav-hobbies">My Hobbies</button></li>
+  </ul>
+</nav>
+
+<!-- ══════════════ ABOUT ME ══════════════ -->
+<div id="page-about" class="page active">
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Based in Sydney, Australia</div>
+      <h1 class="hero-name">Shiyas</h1>
+      <p class="hero-tagline">Tech builder. Curious traveller.<br>Ironman in training.</p>
+      <p class="hero-bio">
+        I build <strong>digital products</strong> that solve real problems, document journeys across time zones, and train for one of the most gruelling endurance races on earth. Originally from Kerala, living life full-throttle in Sydney with my family.
+      </p>
+      <div class="hero-pills">
+        <span class="pill"><span class="dot"></span>Software Development</span>
+        <span class="pill"><span class="dot"></span>Travel Content</span>
+        <span class="pill"><span class="dot"></span>Ironman Training</span>
+        <span class="pill"><span class="dot"></span>Sydney, NSW</span>
+        <span class="pill"><span class="dot"></span>Family Man</span>
+      </div>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="showPage('portfolio')">View My Work →</button>
+        <button class="btn-ghost" onclick="showPage('hobbies')">My Hobbies</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-canvas-wrap">
+        <canvas id="heroCanvas"></canvas>
+      </div>
+      <div class="avatar-ring">
+        <span class="avatar-initials">S</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Years Building</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">20+</div>
+      <div class="stat-label">Countries Visited</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Km in Training</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1</div>
+      <div class="stat-label">Ironman Goal</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">Skills & Stack</h2>
+    <p class="section-sub">Tools I reach for on the regular.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-name">JavaScript / TypeScript</div>
+        <div class="skill-level"><div class="skill-fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚛️</div>
+        <div class="skill-name">React / Next.js</div>
+        <div class="skill-level"><div class="skill-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🐍</div>
+        <div class="skill-name">Python</div>
+        <div class="skill-level"><div class="skill-fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">☁️</div>
+        <div class="skill-name">AWS / Cloud</div>
+        <div class="skill-level"><div class="skill-fill" style="width:75%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎬</div>
+        <div class="skill-name">Video Editing</div>
+        <div class="skill-level"><div class="skill-fill" style="width:70%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📱</div>
+        <div class="skill-name">Content Creation</div>
+        <div class="skill-level"><div class="skill-fill" style="width:78%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🗄️</div>
+        <div class="skill-name">Node.js / Databases</div>
+        <div class="skill-level"><div class="skill-fill" style="width:82%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎯</div>
+        <div class="skill-name">UI/UX Design</div>
+        <div class="skill-level"><div class="skill-fill" style="width:68%"></div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ══════════════ PORTFOLIO ══════════════ -->
+<div id="page-portfolio" class="page">
+
+  <div class="page-hero">
+    <div class="page-eyebrow">Selected Work</div>
+    <h1 class="page-title">My Portfolio</h1>
+    <p class="page-desc">Projects spanning tech products, travel content, and fitness tooling — built with care and shipped with purpose.</p>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+      <button class="filter-btn" onclick="filterProjects('tech', this)">Tech</button>
+      <button class="filter-btn" onclick="filterProjects('travel', this)">Travel</button>
+      <button class="filter-btn" onclick="filterProjects('fitness', this)">Fitness</button>
+    </div>
+  </div>
+
+  <div class="portfolio-grid" id="projectGrid">
+
+    <div class="project-card" data-cat="tech">
+      <div class="project-thumb">
+        <div class="project-thumb-inner" style="background: linear-gradient(135deg, #0d2137, #1a3a5c);">🚀</div>
+      </div>
+      <div class="project-body">
+        <div class="project-tags"><span class="tag">Tech</span><span class="tag">Web App</span></div>
+        <div class="project-title">Codevolve Platform</div>
+        <p class="project-desc">An interactive coding platform designed to help developers level up through challenges, peer review, and AI-assisted feedback loops.</p>
+        <div class="project-footer">
+          <button class="project-link">View Project →</button>
+          <span class="project-year">2024</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="travel">
+      <div class="project-thumb">
+        <div class="project-thumb-inner" style="background: linear-gradient(135deg, #1a2d1a, #2d4a1a);">🌊</div>
+      </div>
+      <div class="project-body">
+        <div class="project-tags"><span class="tag travel">Travel</span><span class="tag">Instagram</span></div>
+        <div class="project-title">Penrith Beach Reel</div>
+        <p class="project-desc">A family-friendly Reel documenting open water swim training at Penrith Beach — framed around Ironman prep and the beauty of Western Sydney.</p>
+        <div class="project-footer">
+          <button class="project-link">View Project →</button>
+          <span class="project-year">2025</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="fitness">
+      <div class="project-thumb">
+        <div class="project-thumb-inner" style="background: linear-gradient(135deg, #2d1a1a, #4a1a2a);">🏊</div>
+      </div>
+      <div class="project-body">
+        <div class="project-tags"><span class="tag fitness">Fitness</span><span class="tag">Content</span></div>
+        <div class="project-title">Fitness Passport Series</div>
+        <p class="project-desc">A content series showcasing the Fitness Passport membership — gym sessions, swim training, and the multi-facility lifestyle of an Ironman athlete.</p>
+        <div class="project-footer">
+          <button class="project-link">View Project →</button>
+          <span class="project-year">2025</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="tech">
+      <div class="project-thumb">
+        <div class="project-thumb-inner" style="background: linear-gradient(135deg, #0d1f2d, #0d2d3d);">📊</div>
+      </div>
+      <div class="project-body">
+        <div class="project-tags"><span class="tag">Tech</span><span class="tag">Dashboard</span></div>
+        <div class="project-title">Analytics Dashboard</div>
+        <p class="project-desc">A real-time analytics dashboard built with React and Node.js, giving teams clear visibility over product metrics and user behaviour.</p>
+        <div class="project-footer">
+          <button class="project-link">View Project →</button>
+          <span class="project-year">2024</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="travel">
+      <div class="project-thumb">
+        <div class="project-thumb-inner" style="background: linear-gradient(135deg, #1a2010, #2d3d20);">🗺️</div>
+      </div>
+      <div class="project-body">
+        <div class="project-tags"><span class="tag travel">Travel</span><span class="tag">Tech</span></div>
+        <div class="project-title">Tech-Enabled Travel Blog</div>
+        <p class="project-desc">Documenting 20+ countries through the lens of a tech professional — smart packing, digital nomad tools, and family-friendly destinations.</p>
+        <div class="project-footer">
+          <button class="project-link">View Project →</button>
+          <span class="project-year">2025</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="fitness">
+      <div class="project-thumb">
+        <div class="project-thumb-inner" style="background: linear-gradient(135deg, #2a1a0d, #3d2d0d);">🚴</div>
+      </div>
+      <div class="project-body">
+        <div class="project-tags"><span class="tag fitness">Fitness</span><span class="tag">App</span></div>
+        <div class="project-title">Ironman Training Tracker</div>
+        <p class="project-desc">A personal training app to log swim, bike, and run sessions — with weekly load visualisation and race-day countdown built in.</p>
+        <div class="project-footer">
+          <button class="project-link">View Project →</button>
+          <span class="project-year">2025</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ HOBBIES ══════════════ -->
+<div id="page-hobbies" class="page">
+
+  <div class="hobbies-hero">
+    <div class="page-eyebrow">Life Beyond Work</div>
+    <h1 class="page-title">My Hobbies</h1>
+    <p class="page-desc">Three obsessions that keep me balanced: the thrill of travel, the discipline of endurance sport, and the joy of creating stories worth telling.</p>
+  </div>
+
+  <div class="hobbies-grid">
+
+    <div class="hobby-panel">
+      <div class="hobby-bg" style="background: linear-gradient(135deg, #0d2137 0%, #0d3d2d 100%);">
+        <span>✈️</span>
+      </div>
+      <div class="hobby-bg-overlay"></div>
+      <div class="hobby-content">
+        <div class="hobby-label">Wanderlust</div>
+        <h2 class="hobby-title">Exploring the World</h2>
+        <p class="hobby-desc">From the backwaters of Kerala to the beaches of Western Sydney, I document family travel with a tech twist — finding the hidden gems that apps miss.</p>
+        <span class="hobby-btn">20+ Countries Visited</span>
+      </div>
+    </div>
+
+    <div class="hobby-panel">
+      <div class="hobby-bg" style="background: linear-gradient(135deg, #1a0d2d 0%, #2d0d1a 100%);">
+        <span>🎬</span>
+      </div>
+      <div class="hobby-bg-overlay"></div>
+      <div class="hobby-content">
+        <div class="hobby-label">Content Creation</div>
+        <h2 class="hobby-title">Building on Instagram</h2>
+        <p class="hobby-desc">Crafting Reels that sit at the intersection of tech, travel, and fitness — with a 30-day content calendar and a growing community of fellow adventurers.</p>
+        <span class="hobby-btn">Tech · Travel · Fitness</span>
+      </div>
+    </div>
+
+    <div class="hobby-panel">
+      <div class="hobby-bg" style="background: linear-gradient(135deg, #0d1f2d 0%, #1a0d0d 100%);">
+        <span>🎵</span>
+      </div>
+      <div class="hobby-bg-overlay"></div>
+      <div class="hobby-content">
+        <div class="hobby-label">Music & Culture</div>
+        <h2 class="hobby-title">Malayalam Music</h2>
+        <p class="hobby-desc">A deep love for Malayalam film music — from the classics of K.J. Yesudas to modern indie tracks. The soundtrack to every long training run and autumn evening.</p>
+        <span class="hobby-btn">Kerala at Heart</span>
+      </div>
+    </div>
+
+    <div class="hobby-panel">
+      <div class="hobby-bg" style="background: linear-gradient(135deg, #0d2d0d 0%, #0d1a2d 100%);">
+        <span>🌊</span>
+      </div>
+      <div class="hobby-bg-overlay"></div>
+      <div class="hobby-content">
+        <div class="hobby-label">Open Water</div>
+        <h2 class="hobby-title">Open Water Swimming</h2>
+        <p class="hobby-desc">Training in the open water at Penrith Beach — every session a meditation and a step closer to Ironman race day. Cold water, clear mind.</p>
+        <span class="hobby-btn">Training Since 2024</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Ironman Deep Dive -->
+  <div class="ironman-section">
+    <div class="ironman-header">
+      <div class="ironman-icon">🏅</div>
+      <div>
+        <h2 class="ironman-title">Ironman in Training</h2>
+        <p class="ironman-sub">Full-distance triathlon — 3.8km swim · 180km bike · 42.2km run. The ultimate endurance goal.</p>
+      </div>
+    </div>
+    <div class="tri-bars">
+      <div class="tri-bar">
+        <div class="tri-discipline">
+          <span class="tri-icon">🏊</span>
+          <span class="tri-name">Swim</span>
+        </div>
+        <div class="tri-distance">3.8<span style="font-size:1.2rem">km</span></div>
+        <p class="tri-note">Open water at Penrith Beach and Fitness Passport pool sessions</p>
+      </div>
+      <div class="tri-bar">
+        <div class="tri-discipline">
+          <span class="tri-icon">🚴</span>
+          <span class="tri-name">Bike</span>
+        </div>
+        <div class="tri-distance">180<span style="font-size:1.2rem">km</span></div>
+        <p class="tri-note">Long rides around Western Sydney — building base endurance for race day</p>
+      </div>
+      <div class="tri-bar">
+        <div class="tri-discipline">
+          <span class="tri-icon">🏃</span>
+          <span class="tri-name">Run</span>
+        </div>
+        <div class="tri-distance">42.2<span style="font-size:1.2rem">km</span></div>
+        <p class="tri-note">Marathon distance to finish the race — the leg that separates finishers from dreamers</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Shiyas</div>
+  <div class="footer-links">
+    <a href="#" class="footer-link">Instagram</a>
+    <a href="#" class="footer-link">LinkedIn</a>
+    <a href="#" class="footer-link">GitHub</a>
+    <a href="#" class="footer-link">Email</a>
+  </div>
+  <div class="footer-copy">© 2026 Shiyas. Built with purpose.</div>
+</footer>
+
+<script>
+  // ── Page switcher ──
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.getElementById('nav-' + id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── Project filter ──
+  function filterProjects(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.project-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // ── Hero canvas animation ──
+  const canvas = document.getElementById('heroCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [], lines = [];
+
+    function resize() {
+      W = canvas.width  = canvas.offsetWidth;
+      H = canvas.height = canvas.offsetHeight;
+    }
+
+    // Triathlon path lines — swim (wave), bike (diagonal), run (stepped)
+    function buildLines() {
+      lines = [];
+      // Swim path (sine wave)
+      const swim = [];
+      for (let x = 0; x <= W; x += 4) {
+        swim.push({ x, y: H * 0.3 + Math.sin(x / 60) * 40 });
+      }
+      lines.push({ pts: swim, color: 'rgba(26,92,255,0.18)', dash: [] });
+
+      // Bike path (diagonal sweep)
+      const bike = [];
+      for (let x = 0; x <= W; x += 4) {
+        bike.push({ x, y: H * 0.5 + Math.sin(x / 90 + 1) * 60 });
+      }
+      lines.push({ pts: bike, color: 'rgba(26,58,122,0.1)', dash: [8, 4] });
+
+      // Run path (tighter wave)
+      const run = [];
+      for (let x = 0; x <= W; x += 4) {
+        run.push({ x, y: H * 0.7 + Math.sin(x / 40 + 2) * 25 });
+      }
+      lines.push({ pts: run, color: 'rgba(26,92,255,0.1)', dash: [4, 8] });
+    }
+
+    // Floating particles
+    function initParticles() {
+      particles = [];
+      for (let i = 0; i < 35; i++) {
+        particles.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 1.8 + 0.5,
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: (Math.random() - 0.5) * 0.3,
+          alpha: Math.random() * 0.4 + 0.1
+        });
+      }
+    }
+
+    let t = 0;
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      t += 0.01;
+
+      // Draw animated paths
+      lines.forEach((line, li) => {
+        ctx.beginPath();
+        ctx.setLineDash(line.dash);
+        line.pts.forEach((pt, i) => {
+          const yOff = Math.sin(t + i / 30 + li) * 8;
+          if (i === 0) ctx.moveTo(pt.x, pt.y + yOff);
+          else ctx.lineTo(pt.x, pt.y + yOff);
+        });
+        ctx.strokeStyle = line.color;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.setLineDash([]);
+      });
+
+      // Draw particles
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0) p.x = W;
+        if (p.x > W) p.x = 0;
+        if (p.y < 0) p.y = H;
+        if (p.y > H) p.y = 0;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(26,92,255,${p.alpha})`;
+        ctx.fill();
+      });
+
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', () => { resize(); buildLines(); });
+    resize();
+    buildLines();
+    initParticles();
+    draw();
+  }
+</script>
+</body>
+</html>
